@@ -124,8 +124,8 @@ static NSArray* BuildAllowedFileTypes(const nfdnfilteritem_t* filterList,
 }
 #endif
 
-// Local patch: retain the action target with the accessory view. The panel owns
-// the view, so the view must not retain the panel (which would create a cycle).
+// The accessory view is its pop-up's action target. The panel owns the view, so
+// the view must not retain the panel (which would create a cycle).
 @interface NFDiFilterView : NSView {
     NSSavePanel* _dialog;
     NSPopUpButton* _popup;
